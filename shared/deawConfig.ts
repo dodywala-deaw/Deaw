@@ -30,7 +30,7 @@ export const ALLOWED_PACKAGE_TYPES = new Set([
   'General Inquiry',
 ]);
 
-export const INQUIRY_RECIPIENT_EMAIL = 'deawdigital@gmail.com';
+export const INQUIRY_RECIPIENT_EMAIL = 'info@deawdigital.com';
 
 export interface InquiryEmailDetails {
   referenceId: string;

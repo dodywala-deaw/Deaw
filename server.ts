@@ -518,7 +518,7 @@ app.post('/api/inquiries', async (req, res) => {
   const recipientEmail =
     (process.env.INQUIRY_TO_EMAIL?.trim() && isValidEmail(process.env.INQUIRY_TO_EMAIL.trim())
       ? process.env.INQUIRY_TO_EMAIL.trim()
-      : 'deawdigital@gmail.com');
+      : 'info@deawdigital.com');
 
   if (channel === 'email') {
     const delivery = await sendInquiryEmail(details, {

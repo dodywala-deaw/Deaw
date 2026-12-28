@@ -163,7 +163,7 @@ export async function onRequestPost(context: CloudflareEventContext<CloudflareEn
   const recipientEmail =
     (env.INQUIRY_TO_EMAIL?.trim() && isValidEmail(env.INQUIRY_TO_EMAIL.trim())
       ? env.INQUIRY_TO_EMAIL.trim()
-      : 'deawdigital@gmail.com');
+      : 'info@deawdigital.com');
 
   if (channel === 'email') {
     const delivery = await sendInquiryEmail(details, {
