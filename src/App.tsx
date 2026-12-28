@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
@@ -23,6 +23,37 @@ export default function App() {
   const [selectedPackage, setSelectedPackage] = useState('');
   const [prefilledNote, setPrefilledNote] = useState('');
   const [chatOpen, setChatOpen] = useState(false);
+
+  useEffect(() => {
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${window.location.pathname || '/'}`;
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+
+    const absoluteOgImage = `${origin}/og-image.png`;
+    const ogImage = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    if (ogImage && ogImage.getAttribute('content')?.startsWith('/')) {
+      ogImage.content = absoluteOgImage;
+    }
+    const twitterImage = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+    if (twitterImage && twitterImage.getAttribute('content')?.startsWith('/')) {
+      twitterImage.content = absoluteOgImage;
+    }
+  }, []);
 
   function scrollToContact(pkg?: string, note?: string) {
     if (pkg) setSelectedPackage(pkg);

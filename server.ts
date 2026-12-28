@@ -8,6 +8,7 @@ import { GoogleGenAI } from '@google/genai';
 import { ALLOWED_PACKAGE_TYPES, DEAW_SYSTEM_INSTRUCTION } from './shared/deawConfig.ts';
 import { sendInquiryEmail } from './shared/sendInquiryEmail.ts';
 import { buildVerifiedWhatsAppUrl } from './shared/serverContact.ts';
+import { buildRobotsTxt, buildSitemapXml, getSafeOrigin, injectDynamicSeoMeta } from './shared/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -562,6 +563,33 @@ app.post('/api/inquiries', async (req, res) => {
   });
 });
 
+function getRequestOrigin(req: Request): string | null {
+  const host = req.get('host') || `localhost:${PORT}`;
+  const proto = req.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase() || req.protocol;
+  return getSafeOrigin(
+    `${proto}://${host}${req.originalUrl}`,
+    proto,
+    req.get('x-forwarded-host') || req.get('host'),
+  );
+}
+
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildRobotsTxt(getRequestOrigin(req)));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const origin = getRequestOrigin(req);
+  if (!origin) {
+    res.status(404).send('Not found');
+    return;
+  }
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(buildSitemapXml(origin));
+});
+
 async function startServer() {
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
@@ -572,11 +600,13 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
+    app.use(express.static(distPath, { index: false }));
+    app.get('*', (req, res) => {
       const indexHtml = path.join(distPath, 'index.html');
       if (fs.existsSync(indexHtml)) {
-        res.sendFile(indexHtml);
+        const html = fs.readFileSync(indexHtml, 'utf8');
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.send(injectDynamicSeoMeta(html, getRequestOrigin(req)));
       } else {
         res.status(404).send('Build output not found.');
       }
