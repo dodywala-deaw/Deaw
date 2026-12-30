@@ -10,7 +10,7 @@ export function Hero({ onStartProject }: HeroProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <section className="mx-auto max-w-[1160px] px-6 pt-14 pb-6 md:px-8 md:pt-20 md:pb-8">
+    <section className="mx-auto max-w-[1160px] px-6 pt-7 pb-2 md:px-8 md:pt-9 md:pb-3">
       <div className="max-w-[920px]">
         <p className="text-[13px] font-medium tracking-[0.03em] text-cyan-text">
           AI Web Development <span className="mx-1.5 text-line-strong" aria-hidden="true">·</span> Digital Solutions
@@ -49,11 +49,11 @@ export function Hero({ onStartProject }: HeroProps) {
 
       {/* Crisp single-pixel circuit-trace divider echoing the DEAW logo */}
       <div
-        className="mt-14 h-px w-full bg-gradient-to-r from-line via-cyan-accent/60 to-line md:mt-16"
+        className="mt-7 h-px w-full bg-gradient-to-r from-line via-cyan-accent/60 to-line md:mt-8"
         aria-hidden="true"
       />
 
-      <div className="relative mt-6 overflow-hidden rounded-xl border border-line bg-band">
+      <div className="relative mt-4 overflow-hidden rounded-xl border border-line bg-band">
         <div className="relative aspect-[16/9] max-h-[500px] w-full">
           {!imageFailed ? (
             <img
@@ -81,7 +81,7 @@ export function Hero({ onStartProject }: HeroProps) {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 border-y border-line py-7 sm:grid-cols-3 sm:gap-8">
+      <div className="mt-7 grid grid-cols-1 gap-6 border-y border-line py-5 sm:grid-cols-3 sm:gap-8">
         {HERO_STATS.map((stat, idx) => (
           <div key={stat.value} className="flex flex-col gap-1">
             <strong

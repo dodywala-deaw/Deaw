@@ -230,7 +230,7 @@ export function ProjectsSection({
   return (
     <section
       id="work"
-      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 py-20 md:px-8 md:py-24"
+      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 py-10 md:px-8 md:py-12"
     >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-[600px]">

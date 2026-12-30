@@ -11,7 +11,7 @@ export function PricingSection({ onSelectTier }: PricingSectionProps) {
       id="pricing"
       className="scroll-mt-20 border-t border-line bg-band"
     >
-      <div className="mx-auto max-w-[1160px] px-6 py-20 md:px-8 md:py-24">
+      <div className="mx-auto max-w-[1160px] px-6 py-10 md:px-8 md:py-12">
         <div className="max-w-[580px]">
           <p className="text-[13px] font-medium text-cyan-text">Engagement Options</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink text-balance">

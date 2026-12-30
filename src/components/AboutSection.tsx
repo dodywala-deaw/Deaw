@@ -9,7 +9,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 pt-6 pb-20 md:px-8 md:pt-10 md:pb-24"
+      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 pt-4 pb-8 md:px-8 md:pt-5 md:pb-10"
     >
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col lg:col-span-7">

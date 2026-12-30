@@ -4,7 +4,7 @@ import { DeawLogo } from './DeawLogo';
 export function Footer() {
   return (
     <footer className="border-t border-line bg-canvas">
-      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-6 py-8 text-[13px] text-ink-muted sm:flex-row sm:items-center md:px-8">
+      <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-6 py-6 text-[13px] text-ink-muted sm:flex-row sm:items-center md:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <a href="#" aria-label="DEAW home" className="inline-flex items-center">
             <DeawLogo size="sm" />

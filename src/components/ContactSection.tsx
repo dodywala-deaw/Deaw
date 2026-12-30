@@ -247,7 +247,7 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 py-20 md:px-8 md:py-24"
+      className="mx-auto max-w-[1160px] scroll-mt-20 px-6 py-10 md:px-8 md:py-12"
     >
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">

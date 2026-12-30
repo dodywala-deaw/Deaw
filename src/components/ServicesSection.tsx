@@ -8,7 +8,7 @@ interface ServicesSectionProps {
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section id="services" className="scroll-mt-20 border-y border-line bg-band">
-      <div className="mx-auto max-w-[1160px] px-6 py-20 md:px-8 md:py-24">
+      <div className="mx-auto max-w-[1160px] px-6 py-10 md:px-8 md:py-12">
         <div className="max-w-[600px]">
           <p className="text-[13px] font-medium text-cyan-text">What I Do</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink text-balance">
