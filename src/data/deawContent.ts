@@ -249,6 +249,58 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://nexus-ink.deawdigital.com/',
   },
   {
+    id: 'joyful-journeys',
+    eyebrow: 'Featured Build',
+    status: 'Live',
+    featured: true,
+    headline: 'Full-stack hospitality platform built for speed, security, and real-time bookings.',
+    title: 'JoyfulJourneys',
+    meta: 'Live web app · React, Cloudflare Workers & Firestore',
+    image: '/assets/aistudio/IMG_3936_4dcb5e04.jpeg',
+    imageAlt: 'Screenshot of the JoyfulJourneys hospitality website showcasing its terrace pool deck, teak sleeping pods, guided tours, and scooter rentals',
+    summary:
+      'JoyfulJourneys is a production-ready, full-stack hospitality web application engineered for speed, security, and effortless scaling. Built with a responsive React + TypeScript front end, an edge-deployed serverless back end on Cloudflare Workers, and a real-time Firebase Cloud Firestore database, it delivers seamless guest bookings alongside enterprise-grade authentication, transactional integrity, and automated email infrastructure—ready to be white-labeled and customized for any travel or hospitality brand.',
+    highlights: [
+      {
+        title: 'Modern Front End (React, TypeScript, Vite & Tailwind CSS)',
+        detail:
+          '— Mobile-first editorial UI with instant 2-language localization (EN, ID), live availability filtering, interactive lightbox gallery, and hybrid Google Maps / OpenStreetMap fallback rendering.',
+      },
+      {
+        title: 'Serverless Back End & API (Cloudflare Workers + Resend API)',
+        detail:
+          "— Edge-hosted REST API (/api/booking-confirmation) with RS256 JWT signature verification against Google's JWKS, strict payload validation, request timeouts, retry logic with jitter, Idempotency-Key deduplication, and privacy-safe transactional emails (guest-only recipient view with team BCC).",
+      },
+      {
+        title: 'Real-Time Database & Atomic Transactions (Cloud Firestore)',
+        detail:
+          '— Live listeners sync room pods, guided tours, scooters, reviews, local guides, and site settings in real time, while atomic Firestore transactions prevent double-booking and keep inventory accurate under concurrent traffic.',
+      },
+      {
+        title: 'Authentication, RBAC & Security Rules (Firebase Auth)',
+        detail:
+          '— Google OAuth with redirect fallback, strict role-based access control (Firestore Security Rules), server-time-enforced 1-hour / 5-booking Demo Access passes, schema validation on every write, and cross-tab inactivity auto-logout (5-minute idle warning + 1-minute countdown).',
+      },
+      {
+        title: 'Integrated Admin Desk & Guest Portal',
+        detail:
+          '— Full CRUD control over bookings, live stock, local guide content, support chat threads, demo access grants, catalog auto-seeding/validation, and batched cleanup tools—all wired directly to the live database without a separate CMS.',
+      },
+    ],
+    challenge:
+      'Building a scalable, white-label hospitality booking platform that handles concurrent availability accurately while keeping guest authentication, admin operations, and transactional emails secure.',
+    approach:
+      'A responsive React and TypeScript front end backed by Cloudflare Workers REST APIs, Resend transactional email delivery, Firebase Authentication with RBAC, and atomic Cloud Firestore transactions.',
+    capabilities: [
+      'Bilingual EN/ID UI with live availability & maps fallback',
+      'Cloudflare Workers API with JWT verification & Resend emails',
+      'Atomic Firestore transactions preventing double-booking',
+      'Firebase Auth RBAC, demo passes & integrated admin desk',
+    ],
+    packageMatch: 'AI-Enhanced Website',
+    liveUrl: 'https://joyfuljourneys.deawdigital.com/',
+  },
+  {
     id: 'business-website-concept',
     eyebrow: 'Business Website',
     headline: 'Structuring a clearer customer journey.',
