@@ -30,6 +30,8 @@ export interface ProjectItem {
   featured?: boolean;
   headline: string;
   title: string;
+  notice?: string;
+  noticeDetail?: string;
   meta: string;
   image: string;
   imageAlt: string;
@@ -255,8 +257,11 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     headline: 'Full-stack hospitality platform built for speed, security, and real-time bookings.',
     title: 'JoyfulJourneys',
+    notice: 'Demo Booking Is By Request',
+    noticeDetail:
+      'You can explore every page freely. To test the live booking flow, request a 1-hour demo pass (Up to 5 bookings).',
     meta: 'Live web app · React, Cloudflare Workers & Firestore',
-    image: '/assets/aistudio/IMG_3936_4dcb5e04.jpeg',
+    image: '/assets/aistudio/IMG_3937_cfb43bd3.jpeg',
     imageAlt: 'Screenshot of the JoyfulJourneys hospitality website showcasing its terrace pool deck, teak sleeping pods, guided tours, and scooter rentals',
     summary:
       'JoyfulJourneys is a production-ready, full-stack hospitality web application engineered for speed, security, and effortless scaling. Built with a responsive React + TypeScript front end, an edge-deployed serverless back end on Cloudflare Workers, and a real-time Firebase Cloud Firestore database, it delivers seamless guest bookings alongside enterprise-grade authentication, transactional integrity, and automated email infrastructure—ready to be white-labeled and customized for any travel or hospitality brand.',

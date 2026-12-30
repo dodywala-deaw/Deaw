@@ -72,6 +72,14 @@ export default function App() {
     );
   }
 
+  function handleRequestAccess(project: ProjectItem) {
+    setActiveProject(null);
+    scrollToContact(
+      '1 Hour Demo',
+      `I'd like to request a 1-hour demo pass (up to 5 bookings) for ${project.title}.`,
+    );
+  }
+
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <Header onStartProject={() => scrollToContact()} />
@@ -83,6 +91,7 @@ export default function App() {
         <ProjectsSection
           onOpenProject={(project) => setActiveProject(project)}
           onViewDocument={(project) => setDocumentProject(project)}
+          onRequestAccess={handleRequestAccess}
         />
         <PricingSection onSelectTier={(tier) => scrollToContact(tier)} />
         <ContactSection
@@ -99,6 +108,7 @@ export default function App() {
         onClose={() => setActiveProject(null)}
         onDiscussSimilar={handleDiscussProject}
         onViewDocument={(project) => setDocumentProject(project)}
+        onRequestAccess={handleRequestAccess}
       />
 
       <DocumentPreviewModal

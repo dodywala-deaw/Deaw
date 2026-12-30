@@ -7,6 +7,7 @@ interface ProjectModalProps {
   onClose: () => void;
   onDiscussSimilar: (project: ProjectItem) => void;
   onViewDocument: (project: ProjectItem) => void;
+  onRequestAccess: (project: ProjectItem) => void;
 }
 
 export function ProjectModal({
@@ -14,6 +15,7 @@ export function ProjectModal({
   onClose,
   onDiscussSimilar,
   onViewDocument,
+  onRequestAccess,
 }: ProjectModalProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -71,14 +73,18 @@ export function ProjectModal({
           </button>
         </div>
 
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-band">
+        <div className={`relative w-full overflow-hidden bg-band ${project.featured ? '' : 'aspect-[16/9]'}`}>
           {!imageFailed ? (
             <img
               src={project.image}
               alt={project.imageAlt}
               referrerPolicy="no-referrer"
               onError={() => setImageFailed(true)}
-              className={`h-full w-full object-cover ${project.featured ? 'object-top' : 'object-center'}`}
+              className={
+                project.featured
+                  ? 'block h-auto w-full object-contain'
+                  : 'h-full w-full object-cover object-center'
+              }
             />
           ) : (
             <div className="flex h-full w-full flex-col items-start justify-end bg-gradient-to-br from-[#F1F5F9] to-[#E2E8F0] p-8">
@@ -95,6 +101,26 @@ export function ProjectModal({
           >
             {project.title}
           </h3>
+          {project.notice && (
+            <div className="mt-2">
+              <p className="font-display text-[14px] font-bold leading-tight tracking-[-0.015em] text-crimson">
+                {project.notice}
+              </p>
+              {project.noticeDetail && (
+                <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-muted">
+                  {project.noticeDetail}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => onRequestAccess(project)}
+                className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-crimson px-4 py-2 text-[13px] font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-crimson-hover cursor-pointer"
+              >
+                <span>Request access</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
           <p className="mt-2 text-[14px] text-ink-subtle">{project.meta}</p>
           <p className="mt-5 text-[15px] leading-[1.7] text-ink-muted">{project.summary}</p>
           {project.highlights && project.highlights.length > 0 && (

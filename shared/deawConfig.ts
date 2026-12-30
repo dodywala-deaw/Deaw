@@ -27,6 +27,7 @@ export const ALLOWED_PACKAGE_TYPES = new Set([
   'Business Website',
   'AI-Enhanced Website',
   'Workflow & Automation',
+  '1 Hour Demo',
   'General Inquiry',
 ]);
 

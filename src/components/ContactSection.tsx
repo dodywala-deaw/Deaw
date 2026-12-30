@@ -37,6 +37,7 @@ const PACKAGE_OPTIONS = [
   'Business Website',
   'AI-Enhanced Website',
   'Workflow & Automation',
+  '1 Hour Demo',
   'General Inquiry',
 ];
 
