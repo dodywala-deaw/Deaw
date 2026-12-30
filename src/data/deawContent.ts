@@ -18,10 +18,15 @@ export interface ServiceItem {
   featured?: boolean;
 }
 
+export interface ProjectHighlight {
+  title: string;
+  detail: string;
+}
+
 export interface ProjectItem {
   id: string;
   eyebrow: string;
-  status?: 'Ongoing' | 'Concept';
+  status?: 'Ongoing' | 'Live' | 'Concept';
   featured?: boolean;
   headline: string;
   title: string;
@@ -29,6 +34,7 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   summary: string;
+  highlights?: ProjectHighlight[];
   challenge: string;
   approach: string;
   capabilities: string[];
@@ -137,6 +143,110 @@ export const PROJECTS: ProjectItem[] = [
     packageMatch: 'Business Website',
     liveUrl: '/assets/aistudio/rumah-lokon-website_a5d92b79.pdf',
     previewImage: '/assets/talaga-tomohon-preview.jpg',
+  },
+  {
+    id: 'the-rustic-pour',
+    eyebrow: 'Featured Build',
+    status: 'Live',
+    featured: true,
+    headline: 'Artisanal café storefront engineered for instant global delivery.',
+    title: 'The Rustic Pour',
+    meta: 'Live web app · React, TypeScript & Tailwind CSS',
+    image: '/assets/aistudio/IMG_3931_f8543ee6.jpeg',
+    imageAlt: 'Screenshot of The Rustic Pour website featuring an overlapping hero collage and bilingual EN/ID navigation',
+    summary:
+      'The Rustic Pour is a custom-built, ultra-fast static web application engineered with React, TypeScript, and Tailwind CSS for instant global delivery combining bespoke artisanal branding with modern conversion-focused performance.',
+    highlights: [
+      {
+        title: 'Interactive Overlapping Hero Collage',
+        detail:
+          'powered by hardware-accelerated CSS motion, cross-fading full-width photography, and responsive mobile framing;',
+      },
+      {
+        title: 'Bilingual EN/ID Interface',
+        detail:
+          'with persistent client-side language switching and dynamic HTML lang updates built for international travelers and local guests alike;',
+      },
+      {
+        title: 'Search-Ready SEO Architecture',
+        detail:
+          'featuring semantic HTML5, OpenGraph/Twitter share cards, Schema.org CafeOrCoffeeShop JSON-LD structured data, sitemap.xml, robots.txt, and pages edge-cache security headers (_headers);',
+      },
+      {
+        title: 'Instant Support Chat',
+        detail:
+          'offering real-time keyword auto-replies, one-tap FAQ shortcuts, and direct pre-filled WhatsApp handoff;',
+      },
+      {
+        title: 'Interactive Filterable Menu & Google Reviews',
+        detail:
+          'paired with a dotted café ledger, direct WhatsApp/Instagram/Facebook channels, custom SVG vector logo crest, and prefers-reduced-motion accessibility—delivering a striking, mobile-first digital storefront that loads in milliseconds and scales effortlessly for any growing hospitality brand.',
+      },
+    ],
+    challenge:
+      'Creating a distinctive, high-speed hospitality storefront that serves both international travelers and local guests while keeping menu browsing, reviews, and support effortless on mobile.',
+    approach:
+      'A bespoke static React, TypeScript, and Tailwind CSS build combining hardware-accelerated hero motion, persistent EN/ID language switching, structured SEO metadata, and instant WhatsApp-connected support.',
+    capabilities: [
+      'Interactive overlapping hero collage & CSS motion',
+      'Bilingual EN/ID switching with dynamic lang updates',
+      'CafeOrCoffeeShop JSON-LD, sitemap & edge headers',
+      'Keyword auto-reply chat & filterable menu ledger',
+    ],
+    packageMatch: 'Business Website',
+    liveUrl: 'https://therusticpour.deawdigital.com/',
+  },
+  {
+    id: 'nexus-ink',
+    eyebrow: 'Featured Build',
+    status: 'Live',
+    featured: true,
+    headline: 'High-speed, mobile-first studio website with direct multi-channel booking.',
+    title: 'Nexus Ink',
+    meta: 'Live web app · React, Vite & Tailwind CSS',
+    image: '/assets/aistudio/IMG_3923_e40bc9d7.jpeg',
+    imageAlt: 'Screenshot of the Nexus Ink tattoo studio website in Seminyak, Bali with editorial typography and bilingual EN/ID support',
+    summary:
+      'Nexus Ink is a high-speed, mobile-first studio website engineered with React, Vite, and Tailwind CSS as a zero-cost static build—combining luxury editorial typography (Cormorant Garamond & Plus Jakarta Sans), custom vector branding, and full-bleed responsive imagery with preloaded hero assets for near-instant load times on cellular connections.',
+    highlights: [
+      {
+        title: 'Direct Multi-Channel Booking System:',
+        detail:
+          'A built-in interactive brief builder validates client details and generates ready-to-send inquiries straight to WhatsApp, Instagram DM, or Facebook DM (with automatic clipboard copy for instant DM handoff).',
+      },
+      {
+        title: 'Instant Bilingual Support (EN / ID):',
+        detail:
+          'Seamless English and Bahasa Indonesia switching dynamically.',
+      },
+      {
+        title: 'Instant Support Chat:',
+        detail:
+          'A built-in header-integrated support drawer featuring quick-tap FAQs, smart keyword matching (pricing, walk-ins, sterilization, tropical aftercare), and one-tap handoff to live chats.',
+      },
+      {
+        title: 'Interactive Portfolio & Lightbox:',
+        detail:
+          'A filterable showcase (Ornamental Blackwork, Balinese Color, Geometric, Fine Line) with lazy-loaded imagery, fallback protection, and a keyboard-accessible fullscreen lightbox that pre-fills the booking form with a single click.',
+      },
+      {
+        title: 'Google Reviews & Search Optimization (SEO):',
+        detail:
+          'Embedded 4.9-star Google Reviews section paired with clean OpenGraph/Twitter share cards and Schema.org JSON-LD to drive organic search rankings.',
+      },
+    ],
+    challenge:
+      'Delivering a refined, fast-loading digital studio experience on cellular connections for international travelers and locals seeking custom tattoo work in Seminyak, Bali.',
+    approach:
+      'A zero-cost static React, Vite, and Tailwind CSS build featuring preloaded hero photography, bilingual EN/ID navigation, a filterable lightbox portfolio, and instant WhatsApp/DM brief handoff.',
+    capabilities: [
+      'Direct WhatsApp, Instagram DM & Facebook DM booking',
+      'Bilingual EN / ID interface switching',
+      'Header-integrated FAQ & keyword support drawer',
+      'Filterable portfolio lightbox & 4.9-star Google Reviews',
+    ],
+    packageMatch: 'Business Website',
+    liveUrl: 'https://nexus-ink.deawdigital.com/',
   },
   {
     id: 'business-website-concept',

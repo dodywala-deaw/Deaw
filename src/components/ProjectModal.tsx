@@ -53,8 +53,12 @@ export function ProjectModal({
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface-elevated/95 px-6 py-4 backdrop-blur-sm">
           <div className="text-[13px] font-medium text-ink-muted">
             {project.eyebrow} <span className="mx-1.5 text-line-strong" aria-hidden="true">·</span>{' '}
-            <span className={project.status === 'Ongoing' ? 'text-cyan-text' : ''}>
-              {project.status === 'Ongoing' ? 'Ongoing Project' : 'Concept Case Study'}
+            <span className={project.status === 'Ongoing' || project.status === 'Live' ? 'text-cyan-text' : ''}>
+              {project.status === 'Ongoing'
+                ? 'Ongoing Project'
+                : project.status === 'Live'
+                  ? 'Live Project'
+                  : 'Concept Case Study'}
             </span>
           </div>
           <button
@@ -93,6 +97,19 @@ export function ProjectModal({
           </h3>
           <p className="mt-2 text-[14px] text-ink-subtle">{project.meta}</p>
           <p className="mt-5 text-[15px] leading-[1.7] text-ink-muted">{project.summary}</p>
+          {project.highlights && project.highlights.length > 0 && (
+            <ul className="mt-4 space-y-2.5 text-[14px] leading-[1.65] text-ink-muted">
+              {project.highlights.map((item) => (
+                <li key={item.title} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-accent" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-ink">{item.title}</strong>{' '}
+                    {item.detail}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-8 grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-2">
             <div>
@@ -107,7 +124,11 @@ export function ProjectModal({
 
           <div className="mt-8 border-t border-line pt-6">
             <h4 className="text-[13px] font-semibold text-ink">
-              {project.status === 'Ongoing' ? 'Project focus areas' : 'Key capabilities demonstrated'}
+              {project.status === 'Ongoing'
+                ? 'Project focus areas'
+                : project.status === 'Live'
+                  ? 'Key highlights built'
+                  : 'Key capabilities demonstrated'}
             </h4>
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {project.capabilities.map((cap) => (
