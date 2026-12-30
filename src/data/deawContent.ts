@@ -205,50 +205,45 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     headline: 'High-speed, mobile-first studio website with direct multi-channel booking.',
     title: 'Nexus Ink',
-    meta: 'Live web app · React, Vite & Tailwind CSS',
-    image: '/assets/aistudio/IMG_3923_e40bc9d7.jpeg',
-    imageAlt: 'Screenshot of the Nexus Ink tattoo studio website in Seminyak, Bali with editorial typography and bilingual EN/ID support',
+    meta: 'Live web app · React, TypeScript, Vite & Tailwind CSS',
+    image: '/assets/aistudio/IMG_3943_b148d53c.jpeg',
+    imageAlt: 'Screenshot of the Nexus Ink tattoo studio website in Seminyak, Bali with futuristic obsidian styling, Balinese Barong and mandala hero artwork, and bilingual EN/ID support',
     summary:
-      'Nexus Ink is a high-speed, mobile-first studio website engineered with React, Vite, and Tailwind CSS as a zero-cost static build—combining luxury editorial typography (Cormorant Garamond & Plus Jakarta Sans), custom vector branding, and full-bleed responsive imagery with preloaded hero assets for near-instant load times on cellular connections.',
+      'Nexus Ink is a high-converting web application engineered with React, TypeScript, Vite, and Tailwind CSS—ready to deploy globally on GitHub and Cloudflare with zero backend maintenance—featuring:',
     highlights: [
       {
-        title: 'Direct Multi-Channel Booking System:',
+        title: 'Gallery-Grade Design & Speed:',
         detail:
-          'A built-in interactive brief builder validates client details and generates ready-to-send inquiries straight to WhatsApp, Instagram DM, or Facebook DM (with automatic clipboard copy for instant DM handoff).',
+          'A futuristic obsidian theme, custom scalable SVG monogram logo, full-bleed Balinese Barong and mandala hero artwork, preloaded LCP imagery, and lazy-loaded media built for instant mobile performance.',
       },
       {
-        title: 'Instant Bilingual Support (EN / ID):',
+        title: 'Interactive Showcase & Booking Pipeline:',
         detail:
-          'Seamless English and Bahasa Indonesia switching dynamically.',
+          'A style-filtered tattoo portfolio with accessible lightbox modals and resident artist profiles that feed directly into a client-side booking composer generating ready-to-send briefs for WhatsApp (pre-filled), Instagram DM, and Facebook DM.',
       },
       {
-        title: 'Instant Support Chat:',
+        title: 'Bilingual UX & Instant Client Support:',
         detail:
-          'A built-in header-integrated support drawer featuring quick-tap FAQs, smart keyword matching (pricing, walk-ins, sterilization, tropical aftercare), and one-tap handoff to live chats.',
+          'Seamless English and Indonesian (EN / ID) language switching with localStorage persistence, filterable Google reviews, and an instant offline-friendly support chat widget answering pricing, hygiene, walk-in, and aftercare questions with one-tap social handoff.',
       },
       {
-        title: 'Interactive Portfolio & Lightbox:',
+        title: 'Technical SEO & Global Reach:',
         detail:
-          'A filterable showcase (Ornamental Blackwork, Balinese Color, Geometric, Fine Line) with lazy-loaded imagery, fallback protection, and a keyboard-accessible fullscreen lightbox that pre-fills the booking form with a single click.',
-      },
-      {
-        title: 'Google Reviews & Search Optimization (SEO):',
-        detail:
-          'Embedded 4.9-star Google Reviews section paired with clean OpenGraph/Twitter share cards and Schema.org JSON-LD to drive organic search rankings.',
+          'Clean semantic markup, OpenGraph/Twitter social share cards, bilingual hreflang tags, XML sitemap, and Schema.org (TattooParlor & FAQPage) JSON-LD structured data crafted to turn search traffic into booked chairs.',
       },
     ],
     challenge:
       'Delivering a refined, fast-loading digital studio experience on cellular connections for international travelers and locals seeking custom tattoo work in Seminyak, Bali.',
     approach:
-      'A zero-cost static React, Vite, and Tailwind CSS build featuring preloaded hero photography, bilingual EN/ID navigation, a filterable lightbox portfolio, and instant WhatsApp/DM brief handoff.',
+      'A high-converting React, TypeScript, Vite, and Tailwind CSS build with zero backend maintenance—combining a futuristic obsidian aesthetic, bilingual EN/ID persistence, interactive portfolio modals, and ready-to-send social booking briefs.',
     capabilities: [
-      'Direct WhatsApp, Instagram DM & Facebook DM booking',
-      'Bilingual EN / ID interface switching',
-      'Header-integrated FAQ & keyword support drawer',
-      'Filterable portfolio lightbox & 4.9-star Google Reviews',
+      'Gallery-grade obsidian design & preloaded LCP imagery',
+      'Style-filtered portfolio, lightbox modals & booking composer',
+      'Bilingual EN / ID persistence & offline-friendly support chat',
+      'Technical SEO with hreflang tags, sitemap & JSON-LD schema',
     ],
     packageMatch: 'Business Website',
-    liveUrl: 'https://nexus-ink.deawdigital.com/',
+    liveUrl: 'https://nexusink.deawdigital.com/',
   },
   {
     id: 'joyful-journeys',
